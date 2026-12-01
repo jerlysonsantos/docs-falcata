@@ -1,0 +1,73 @@
+---
+sidebar_position: 1
+title: Instalação
+description: Como compilar o falcata-daemon no Linux, no Windows e no macOS.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Instalação
+
+Esta página mostra como obter o `falcata-daemon` a partir do código-fonte. Você
+precisa do [Rust](https://rustup.rs) estável e do Git.
+
+:::warning[Acesso ao código]
+O repositório do Falcata ainda não é público. Para cloná-lo, sua conta do
+GitHub precisa ter acesso a ele.
+:::
+
+## Compilar o daemon
+
+<Tabs groupId="sistema-operacional">
+  <TabItem value="linux" label="Linux" default>
+
+```bash title="Terminal"
+git clone https://github.com/jerlysonsantos/falcata.git
+cd falcata
+cargo build --release -p falcata-daemon
+```
+
+O binário fica em `target/release/falcata-daemon`.
+
+  </TabItem>
+  <TabItem value="windows" label="Windows">
+
+```powershell title="PowerShell"
+git clone https://github.com/jerlysonsantos/falcata.git
+cd falcata
+cargo build --release -p falcata-daemon
+```
+
+O binário fica em `target\release\falcata-daemon.exe`. O Rust no Windows requer
+as ferramentas de compilação C++ do Visual Studio.
+
+  </TabItem>
+  <TabItem value="macos" label="macOS">
+
+```bash title="Terminal"
+xcode-select --install
+git clone https://github.com/jerlysonsantos/falcata.git
+cd falcata
+cargo build --release -p falcata-daemon
+```
+
+O binário fica em `target/release/falcata-daemon`.
+
+  </TabItem>
+</Tabs>
+
+## Opções de inicialização
+
+| Opção | O que faz | Padrão |
+|---|---|---|
+| `--data-dir <caminho>` | Pasta de dados do nó | Pasta de dados do usuário |
+| `--lan-only` | Usa só a rede local, sem relay nem DHT | Desligada |
+| `--ticket <ticket>` | Entra na rede descrita pelo ticket | Rede local padrão |
+
+:::danger[Uma pasta por processo]
+Nunca inicie dois daemons com o mesmo `--data-dir`. A pasta guarda a identidade
+do nó e um banco com acesso exclusivo, que não podem ser compartilhados.
+:::
+
+Com o binário pronto, siga para os [Primeiros passos](./primeiros-passos.md).

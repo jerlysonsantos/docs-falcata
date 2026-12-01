@@ -1,0 +1,9 @@
+{
+  "label": "Guia do Usuário",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "slug": "/guia-do-usuario",
+    "description": "Como instalar e usar o falcata-daemon."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "label": "Arquitetura",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "slug": "/arquitetura",
+    "description": "Como o Falcata é organizado, encontra arquivos e guarda seus dados."
+  }
+}
